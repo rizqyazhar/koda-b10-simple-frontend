@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+
 export default function LoginPage() {
   return (
     <div className='flex justify-center min-h-screen items-center bg-white p-6 text-gray-900'>
@@ -35,9 +37,11 @@ export default function LoginPage() {
 
         <p className='mt-8 text-center text-sm text-gray-500'>
           Belum punya akun?{" "}
-          <button type='button' className='font-medium text-gray-900 underline'>
+          <Link
+            to={"/register"}
+            className='font-medium text-gray-900 underline'>
             Daftar
-          </button>
+          </Link>
         </p>
       </div>
     </div>
