@@ -48,7 +48,6 @@ export default function DeleteAccount() {
         return;
       }
 
-      // Bersihkan data login setelah akun berhasil dihapus
       localStorage.removeItem("user");
       localStorage.removeItem("isLoggedIn");
 
@@ -93,7 +92,7 @@ export default function DeleteAccount() {
           <button
             type='submit'
             disabled={loading}
-            className='w-full rounded-full py-3 text-sm font-medium text-white bg-red-600 hover:bg-red-700 disabled:opacity-50'>
+            className='block w-full rounded-full bg-red-600 px-4 py-3 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-50'>
             {loading ? "Menghapus..." : "Hapus akun"}
           </button>
         </form>
