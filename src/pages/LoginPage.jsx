@@ -1,11 +1,13 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import API_URL from "../config/api";
 
 export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+
+  const navigate = useNavigate();
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -41,9 +43,13 @@ export default function LoginPage() {
         return;
       }
 
-      setSuccess("Login berhasil! Selamat datang.");
+      localStorage.setItem("user", JSON.stringify(result.data));
+
+      localStorage.setItem("isLoggedIn", "true");
 
       e.target.reset();
+
+      navigate("/home/profile", { replace: true });
     } catch (err) {
       console.error("Login error:", err);
       setError("Tidak dapat terhubung ke server.");
